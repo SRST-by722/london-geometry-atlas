@@ -1,13 +1,15 @@
 # Viewer and data credits
 
-The renderer and material definitions are unchanged files from the public CANOPY-WORLD/canopy-geometry-demo at commit 40069b8ba828c1700d32c124c165f4f3f434246a. Yueyan’s public demo is the only source of viewer code. The upstream tree has no standalone licence file. Embedded notices for bundled libraries remain in app.js. Used with Yueyan’s permission as relayed by BoHan on 14 December 2026. 经粤琰同意使用（BoHan 2026-12-14 转述）。
+## Continuous view
 
-| Upstream path | Local path | Git blob | SHA256 |
+The rendering engine is adapted from the public CANOPY-WORLD/canopy-geometry-demo, commit 40069b8ba828c1700d32c124c165f4f3f434246a, retrieved 2026-12-14 UTC. Used with Yueyan’s permission as relayed by BoHan on 14 December 2026. Three.js and other bundled notices are preserved. The upstream tree contains no standalone licence file.
+
+| Upstream source | Local file | Original SHA256 | Local SHA256 |
 |---|---|---|---|
-| app.js | viewer/app.js | 8d361fba5a6e85218e88958cf8b18d940fb855c5 | 52173b979660cdafc609deebd85d125dbf02cb706097dcc9924442b035c92ef8 |
-| finishes.js | viewer/finishes.js | fdd47213389bf913338e1aafebf5e37c5f8267fd | d423a2c5ca02a13a54600e9446db93a8bb05948c71d64454fd254378e2de535b |
+| london/viewer.js | viewer/engine.js | 2fbd42e67045fff02113d20a7ba38734be950e80a2cee69fcbc86a7c33d14be9 | 7357d8617c693b08a56b5ab67d03ae5f90b2d4254b907039c764c5d34ea818e0 |
+| finishes.js | viewer/finishes.js | d423a2c5ca02a13a54600e9446db93a8bb05948c71d64454fd254378e2de535b | d423a2c5ca02a13a54600e9446db93a8bb05948c71d64454fd254378e2de535b |
 
-This project produced the surrounding district, its separate landmarks, and the map interface. The existing district is credited below.
+The engine retains the public library, geometry compilers, orbit controls and placement index. The atlas provides its own camera, bounded loading, display exclusions and interface in place of the eight-kilometre demo shell. The runtime uses the public ground compiler on original realm modules. Ground is level and layer offsets separate overlapping surfaces visually. The coverage map keeps its simplified river. Landmark coordinates are read from the scene modules. The Palace of Westminster has conditional approval because the surveys differ at its river wing and western corridor. The original models are unchanged.
 
 Building geometry is derived from Overture Maps 2026-10-21.0, Microsoft ML Buildings and © OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright). LiDAR © Environment Agency copyright and/or database right 2017, 2018, 2020, Open Government Licence v3.0. Regional coverage and boundaries use ONS and OS data under OGL v3.0. The schematic river uses simplified OpenStreetMap water polygons. Heights include estimates. Roof forms, facade layouts and finishes are inferred.
 
@@ -15,7 +17,7 @@ Building geometry is derived from Overture Maps 2026-10-21.0, Microsoft ML Build
 
 Yueyan’s CANOPY team made the existing district. The 64 building cells and 267 individual landmarks come from the public CANOPY-WORLD/canopy-geometry-demo commit 40069b8ba828c1700d32c124c165f4f3f434246a, retrieved 2026-12-14 UTC. Used with permission. The files listed below retain their original bytes. The district may lag behind the public demo.
 
-The map uses placement metadata from london/viewer.js and simplified water polygons from london/realm/. Each marker is at the centre of the published extent. The original cell assignment is retained even where an extent crosses the district boundary. Royal Albert Hall uses the root scene.js. Neighbourhood studies and vehicle prototypes are excluded. Ordinary buildings and individual landmarks open separately.
+The map uses placement metadata from london/viewer.js and simplified water polygons from london/realm/. Each marker is at the centre of the published extent. The original cell assignment is retained even where an extent crosses the district boundary. Royal Albert Hall uses the root scene.js. Neighbourhood studies and vehicle prototypes are excluded. The atlas displays ordinary buildings and individual landmarks together.
 
 | Upstream path | Local path | Git blob | SHA256 |
 |---|---|---|---|
@@ -350,3 +352,138 @@ The map uses placement metadata from london/viewer.js and simplified water polyg
 | scenes/wood_lane_station/scene.js | landmarks/wood_lane_station/scene.js | fc47f79a231ed7b755c7140bf788679bd9e4e382 | 20ca58625276c343aa661fc72f565ddf5c2bbdad27d6bba8fc5766f7b7c65698 |
 | scenes/wood_lane_studios/scene.js | landmarks/wood_lane_studios/scene.js | ef694f4209446d44ab54f59480699d14c6b755b6 | f313ca8906ed41d5d3d5c6fcfda71b7d2fa6595194986a7386340013fcc75975 |
 | scenes/wormwood_scrubs_gatehouse/scene.js | landmarks/wormwood_scrubs_gatehouse/scene.js | 9d5040d2e83fcd7bab1c1ee1611be87c78610905 | 06a42a6ba5420e2ebd925f006394781190d5ada96aadfbf7cb4f7dcef76a88a1 |
+
+## Mapped ground, trees and street objects
+
+Both sets of 1,671 outer-district modules come from the reviewed london-01 geometry archive, SHA256 2e90023834ef6503d03ef7d904551626dad34ff1cd54b157a34d0f2a929a5191. The two sets of 64 existing-district modules listed below come from the public demo commit above. All are byte copies from london/realm/ and london/details/ into realm/ and details/ with unchanged filenames. Each cell in status.json records its path and SHA256. Ground mapping includes © OpenStreetMap contributors under ODbL 1.0 and public sector information from ONS and Ordnance Survey under OGL v3.0. Elevations separate layers visually. They do not measure kerbs, terrain or bridge clearance. Trees, boundaries and street objects use mapped positions, with estimated dimensions and orientations. These modules contain additional Environment Agency information © Environment Agency and/or database right. The rendering engine includes the public streetscape compiler. The overview atlas bundles are omitted.
+
+| Existing district source | Bytes | SHA256 |
+|---|---:|---|
+| london/details/0_0.js | 12961 | 57b4fa224657ab5ce1e9dcad2f0e057132be77b26247fa1354fb4784cf09a100 |
+| london/details/0_1.js | 16110 | ae365ae56b44b02c19d36db835dded5d438f4b208b34a567c5a2ec0f6ea163b7 |
+| london/details/0_2.js | 26031 | 73c461b4abeaf87515530a0a8a49d9dc9489c98c9c0dfbce0e4780cad28dde0d |
+| london/details/0_3.js | 88778 | 63e0331154366f432743d06cf555e928b441414a52a90b1635a02954a5e1d11e |
+| london/details/0_4.js | 86298 | bc8ff6e39796732c43d8a964a6c471a7e56d1a2cdfc8681aa02681252468d726 |
+| london/details/0_5.js | 83505 | bddd2576ff9fdb9da9616dda94d207c2d4732ac5144cdad49c91158aafc01f2a |
+| london/details/0_6.js | 11123 | 180f209eb291ed289b9680fbeb2dfc4a6d6b3f1ca954cb6af19f31fdaa1b3ad0 |
+| london/details/0_7.js | 23108 | a96d66bfab02a646481c1788c2372bfdc164ea89f15e706242b5b79590f4922f |
+| london/details/1_0.js | 13214 | e53b582d4c15a70f4cfc3fca9d848d70a4b75341ca0dcecb958195079c4c0433 |
+| london/details/1_1.js | 12029 | 22299e9d0ecb10713138206c77a7506b6315c15945dd984243f6b2129f174519 |
+| london/details/1_2.js | 62927 | a72f9f6af420fbc97d3f00b2b68c039d6f028289b1aebece975f7cdb48d13d6d |
+| london/details/1_3.js | 140217 | d892c67f6b2528609a9bd0f078927c1a5ff04b22c9ff8a655a494e3c59098d21 |
+| london/details/1_4.js | 202103 | a7b01ad5a6b132cca41eddf787904bed281fcd0500281bb9688e0849dbed2442 |
+| london/details/1_5.js | 40980 | 0d7945e457831abe9f9e104b569dfb3eea8480449f15f0671c232b1b9f1bf82e |
+| london/details/1_6.js | 29662 | 43ed8fe47848b5935ad34c1c1bd1251a250e8c1d989f3a1b11b38293261dd739 |
+| london/details/1_7.js | 19634 | 691c5e9218f0d9acc1f8a0b0a3ea2c8583676eb9831174b22018622715e39477 |
+| london/details/2_0.js | 15532 | 312240114ff973bd55b36c3dd25d8f7577a2be0503393d765ea2367c5f470ca2 |
+| london/details/2_1.js | 16908 | 8b70ce9209fe9531d71ee1547775faa06e8740915afac222d174c287549d23bb |
+| london/details/2_2.js | 71568 | 81927f32a5d38dece3c08b5571f7bd9aadc90790f15f2bc04b6a8279f0cd1002 |
+| london/details/2_3.js | 111356 | 5e3eaa6b5636db8b72c51d7dbe2bb126052e9ee5be678668b07f32e49afde9f0 |
+| london/details/2_4.js | 49422 | 2f7ccabc1fa95b9c657ac26ca201d65c1e4e3348ba839d8d054dddb7c93ff6a4 |
+| london/details/2_5.js | 47708 | 3083697e04bb1cbf9f9b16508bc38dce9f6729ae60eeb7107965de8eb8436f72 |
+| london/details/2_6.js | 23714 | 9a4645fe28bd0115e7b102f43ff5b3d78641fbd8ef0da3f0938745f0feb8be65 |
+| london/details/2_7.js | 22913 | 1481590247f9f310530b93ceb522285a52fba48d2572d6be8e1ec73821662aa0 |
+| london/details/3_0.js | 117362 | 59bcdab8729d191d28cfa895e2e52d998833fba05205a4d11091cd3bab4a99fb |
+| london/details/3_1.js | 144238 | b48680a675184262e7368f9beceec069d32ba5d3de847d47fc2b7ee23bab45ab |
+| london/details/3_2.js | 78783 | 45888a03d278a9e9f059ba45565182c94660e30bf15f2fa5d04754084b7c9ccd |
+| london/details/3_3.js | 44346 | 56717e6c9a39d238129869bca937772a7b6f23c52f44a1fb5cdafafc6c0a9512 |
+| london/details/3_4.js | 72831 | cab363f4003691c657070bad137d3241a467b288b8b3e4bddfdd3dbbd0068176 |
+| london/details/3_5.js | 42250 | 98ed4f1c7e5b0828904ef1613d66c00222a6562f261fabecb3c0b5c85d46a9cb |
+| london/details/3_6.js | 53727 | 5283b20fe3955eb9ec6a0761e49fab806ef76d3f7aff87935b19216e3493386a |
+| london/details/3_7.js | 24076 | f2e0fa5d303a796384968d5d1282c8082876a18c93b7bfdbcb3a3c68784e8594 |
+| london/details/4_0.js | 44318 | a814b6b85b49d9b2447900fecd6a436ed69cf1df6cf763aa7856c3ae248f872c |
+| london/details/4_1.js | 101711 | 0518e80fde40ffdcd581719e10e434e73647027c5389643c450fcdc3ac2647b8 |
+| london/details/4_2.js | 47460 | 2410e0626a6a187bcc9686bc1db712f6926b1f9d2d965ec0488b98ac16565e9f |
+| london/details/4_3.js | 46322 | c19e0e7463d1c128e7ffcd741a1d3a4f047d1b877d0b893262aa5df9b88c4278 |
+| london/details/4_4.js | 51257 | a4a1a9845b95dc419e5465d24a40018a5904ff79933f4546e584567d3c1a11ca |
+| london/details/4_5.js | 45078 | 4a7ab9279a2f19a89e84e24fb3d4ecf996aa0420794e5c6ba4d7c7e5f4e03172 |
+| london/details/4_6.js | 51825 | 24aca5f4990df7b8db2b054505a308050d81703055d66b1c83ac1a1781b41f42 |
+| london/details/4_7.js | 37285 | 64837b7c7dc012b522c662456b0073df109bb855c95458a7bf9fd00acb53ae72 |
+| london/details/5_0.js | 34032 | 44557f4c4f0b8e0419b9e855ec99ac515ead05634d8803a662a97578e2382bf5 |
+| london/details/5_1.js | 92571 | 211e3e40c66608cfbd722cc75582dd3b31108b9f65cdf1facfae3b6b850ddc1d |
+| london/details/5_2.js | 63375 | b4fb0fb50220e9f846dfe1dc495c5ed92a67a8d03d689af628f4b445e3a0520f |
+| london/details/5_3.js | 37597 | f09c4b9a5f35c81b75748bedab0b8fe6851965ab2608f4f2b08f8914bda676cd |
+| london/details/5_4.js | 35928 | 45e2fd9ea9f6c2957a6bf7ff52aab6dc95ee3d5926db0fd00d5e514fb280712c |
+| london/details/5_5.js | 55205 | 2d3bd4bd3ee8cd7cc14aaa1ee55610502874fe7b38cd9c9bece3fea29a4b3421 |
+| london/details/5_6.js | 69479 | 5ed20c05668759258620257107a20c75442c4487b93bd4e52e7f5b38ee005d36 |
+| london/details/5_7.js | 53830 | 06568de9553c060c77433e7064aa5a8e08771aea710b1be9c1318a34357c8028 |
+| london/details/6_0.js | 31260 | c4e26afcefa9e76536d007b094b6d59ea9ebcffd470b83ac22fc08553459b01b |
+| london/details/6_1.js | 66759 | 8f70a22b5ffddb51c318e597a4d900df02f5bc9242784f6a200012078bdc4fda |
+| london/details/6_2.js | 71355 | 04fd48f86041f2395ce515e7b3e89eabe7e5fe3db53e27c50bee9b58a5d55fd0 |
+| london/details/6_3.js | 39560 | 1a24d34642194c8dd99a7a1a418f56ce6dc4d4b93b87364c65e74b604b8cd4f0 |
+| london/details/6_4.js | 40736 | 7238de8efe5d993d520e9bb4f80ca72b15722072443c4fdfbf406dd775b6844a |
+| london/details/6_5.js | 48741 | f25077d547c0c8d8d67465244c3ff5de3f274ab560861ed7f8229831584f50d6 |
+| london/details/6_6.js | 52702 | 66883d670096a54df02610969a5dfcaeb85fc6443de536a070a10b522e500296 |
+| london/details/6_7.js | 34556 | e75806ffe981111ba2d907ea21f48a7111f0a9d719e5cbb9e2a7bccb979bf123 |
+| london/details/7_0.js | 17621 | 90f3dd3911b9885f31a81b15f6c09034a8762b156c6458cb7b9001b8e9e40fc2 |
+| london/details/7_1.js | 23510 | 203d28f04571ae1e9ba64a0251197c453ef0577fd88253b6c472ff68c64f2e0b |
+| london/details/7_2.js | 41646 | 39ddf4703b2d17cc602e7b73f8229bc35f562e2af83da0a1493de40bada70c3e |
+| london/details/7_3.js | 49976 | 3962c9c14004f771cc6bfca3311d8e813fd4fabae394cc82570b7c073465c48b |
+| london/details/7_4.js | 50709 | d9deabbb15f7822d0bb0d45d1fc119c2b5d94525ad86fbaa1f58a970016c8368 |
+| london/details/7_5.js | 42414 | ead94c4bc8c64394f92a07b8d060a19d3c86dfd15c3abcce38b9cb6e4f1abf3d |
+| london/details/7_6.js | 39196 | def9b7656654cc9de9a39aae5585e2dc268ee77a6ed0baef7285ca410cc377d3 |
+| london/details/7_7.js | 65499 | 46932be2cf9b97717be268560f7973a985cb271ead116c6bd3bdffbd265e2840 |
+| london/realm/0_0.js | 132296 | cc40aace26fe3a51657b46b8fc2f9fde79e8c41734615badee86c56e5d76fc40 |
+| london/realm/0_1.js | 158230 | 4872a94cee59d0a0d26fe805f3f22c568cc0c627985eb3ed471b8268016a1b20 |
+| london/realm/0_2.js | 141377 | 8e945a890c05a4a4d32d819fb705941ba2fbb8567d968aef6ca9c4849ec85fec |
+| london/realm/0_3.js | 131504 | 88b4a0c561e9463d86b535317a35f1eef62043d3c3ea7cdd9cdc8bab362a3bde |
+| london/realm/0_4.js | 154571 | 2b515aad93b8f72c403237d9006dcb3a92ce09230f0502aa4fe346319499ec30 |
+| london/realm/0_5.js | 181559 | 87d59416d2b595fc99496f56381a9fa51ca5766d8f57f96cc2a2374da990c7e4 |
+| london/realm/0_6.js | 251333 | ce9ba80db108006667f03fade5eef6e92f252fb2abe4383ec825e862b23dafed |
+| london/realm/0_7.js | 211514 | 046c05a21d299c38691fb111f015b9dedeeda757575763405cc641d0c03b2a3a |
+| london/realm/1_0.js | 156704 | c9dfa8948c737d135e518cf4639313962f5da3bad176ada7d7b81dabc60b1dae |
+| london/realm/1_1.js | 138899 | 8350d954284e4da0bb481348fb286e84f371bec29ce68242ec045ffc338316d5 |
+| london/realm/1_2.js | 198759 | 26870a8d64fbb41a03b2f7975964780cd1e32bbd74cd0698a524ea19b3c43050 |
+| london/realm/1_3.js | 189613 | 4736407f0b6979f48058a2e5e4f6796ae6ab5d0817dd4e90fe27007d2533f087 |
+| london/realm/1_4.js | 155771 | 28f5639dee511854e7d28f4c1ad5c1d62471cc54a7827ef876d994da89b633ad |
+| london/realm/1_5.js | 135333 | ffb84a286311a2336d5ee18592cb47003ec9d30bc0833357db91a24d7bac4ed3 |
+| london/realm/1_6.js | 329001 | d112df61e066e30bff4e1caa6ab4ea24840ecc0223d3bd8f27cae91d0865177d |
+| london/realm/1_7.js | 107416 | 27ea6a8fe971e4b38c8cee8a8ec4a39bde03c7787810c6ba8f0f559d2292ef57 |
+| london/realm/2_0.js | 111426 | fcf671f42206653bbd5d1bfac43ccb97ce4f2bc2ac731e4e94ec998bf83db976 |
+| london/realm/2_1.js | 129518 | 42ef9f1a87e95a20a2540f9d0077b4196b462b26fbcc38e550f51188da761761 |
+| london/realm/2_2.js | 259324 | 19c830dd0af32ed3ffedb638f625382f629504ebd1d97a5a44d2bb487de8257e |
+| london/realm/2_3.js | 220591 | 462e8eac1570928aa52baa90ab9c4b83afa8de370c765695cbb69610183d9a67 |
+| london/realm/2_4.js | 228542 | 9127ae725d1bcc032694b106378e05bd43d50f0322bef2f069392ef5e3f2213b |
+| london/realm/2_5.js | 153117 | ec6e666a0909af37b4f7e931c520eac382df39aa6ec39013d80f3acc22ffe955 |
+| london/realm/2_6.js | 202622 | bbe1792e820f5168cbc4072a6e0370f325e01375dfa308895a7e7baa969844d4 |
+| london/realm/2_7.js | 98924 | 7bf733fcebb0bf15227d4c4b7881f7b591bc31d4949e0d132f52e28393f870bc |
+| london/realm/3_0.js | 156502 | ddf68edc59ec6d545133c97e00c27df546a7b3d5ff5908187f8bd0a79fd80c45 |
+| london/realm/3_1.js | 217242 | d3df69c6551fa3f5195e7056dd5fd31b433035a248d6e87e4545c65f540844dc |
+| london/realm/3_2.js | 225437 | a5d660db2e45568c7927f845a7edf37ae46d158ef0d6efad12f03c7a37f4b8a7 |
+| london/realm/3_3.js | 155195 | cde6892719c515504df693e015d1d1632dd601af0a1cbaebdca255368dd57d86 |
+| london/realm/3_4.js | 193165 | 21f55a4ac72072f1ef4fe6c144f421c4f10788a97d5dfa78562d2a2c82c01201 |
+| london/realm/3_5.js | 156637 | 4da52b85c7e0c907a50a5a1c325638a33d52c9c693ddbcfb4c843934dc5fdbf8 |
+| london/realm/3_6.js | 159555 | fc744b5d5f854f59995ee45912ad6c1679c7c683119e7e90a3b1863bc82eb225 |
+| london/realm/3_7.js | 114268 | 489fadf0ec8aaf49814892fd99b9371722eecce479a2e50998a1ad3c14f31efe |
+| london/realm/4_0.js | 172948 | 51e414a6f236218f5fc5cf2097f75b457b3feb6d60925537c9277496b0050064 |
+| london/realm/4_1.js | 211626 | 980f0d047e4821c5c24acae71942df556fac6492d8897330446f47d60c5810d0 |
+| london/realm/4_2.js | 154819 | 22bd1666e268148f4c6541709edf3c3da9fe91fb41419c965f26ee9056936533 |
+| london/realm/4_3.js | 153281 | 77b99c00a96e2e3d98a0c865d9d4a5c7dace11fc775c3aa6942311f0f0e7cfaf |
+| london/realm/4_4.js | 154137 | da24e8e11f97e064ffb7a7c678f1f2d6b759511979c066f801a5a2c840c2c9f4 |
+| london/realm/4_5.js | 181213 | d7e77514203edc5ac63b82aa807bf6f1c2b48e9c25814690f8ff18fc5f58ce58 |
+| london/realm/4_6.js | 152229 | 8eefd0faab6d141042afeb44585ee58a3375ebee607bee7a739cd73e8f5f0901 |
+| london/realm/4_7.js | 194716 | 29d7a72175cdfe062b59e1c98bc5e154405a95f5b3940c8e58ed38549e3babb0 |
+| london/realm/5_0.js | 208931 | 22b8c5f1da0ea49c3032bd1f75fd9a8834f62f35ec541e36c96c3e8a87f5e580 |
+| london/realm/5_1.js | 247557 | bcf1e82b7945905c77781c09f8cca4ddc7bb47662fd09d07ce077aa18479374c |
+| london/realm/5_2.js | 182047 | 3562f65d96c9b909e5282e6ec109909645a220e7caa588bd459d55b4b4af9f1a |
+| london/realm/5_3.js | 146435 | 02767fd9f2f14a90a216a60510e8b16ab0912a758e09889439f5a3a29e1a58b3 |
+| london/realm/5_4.js | 142397 | d2f303f4ef527ef85a69c3d70852aee630cc5f005ca7bd15d1b8af14caff2cd5 |
+| london/realm/5_5.js | 302593 | 2c02fed62459b7223c6e72c7141bf27cd26f00e3878d0cad41f7ccff4482e54d |
+| london/realm/5_6.js | 171908 | 7c5e25dd14324e77582b9a440f72adaa1257d5990c98fa09d1aa8a8114add16a |
+| london/realm/5_7.js | 179674 | e01519bec49492176aa3e9798201adaf6d1117f9c0df66929cf9b3aee112e7e4 |
+| london/realm/6_0.js | 206349 | 5d9fbc26ad62cb2feb0c3de2b822338012f6192be81ebebc61abfdb276c9c521 |
+| london/realm/6_1.js | 196093 | bc5d32a1bb42a7c6852a734ef790d7ffee0af68b7bf1192f00c8daa62e84d5f5 |
+| london/realm/6_2.js | 242397 | c24045275d1c147b1f01315c6f25bf30c8352365c477cbf0e80a1cefc7bee961 |
+| london/realm/6_3.js | 159404 | 7b8ad2216b0b95aa91eef7e987083591db9a3d91aeceae136f16e96c5807d40e |
+| london/realm/6_4.js | 171571 | 4ac48e31f05e2b402c7ece14f61792b2a8ce89c6cc7a92efa2b5ffb844f728df |
+| london/realm/6_5.js | 294004 | 32a13389661888cda7f80bfec5cbc4424399121f078ce020b8993756a549a894 |
+| london/realm/6_6.js | 246521 | 8147530c25b97b9eb0a1db3239fd0b186dd10b9ebb1de516d9be1b173f2c28d7 |
+| london/realm/6_7.js | 125872 | b47939eccd86c8e2d94d7fc12a18c14b6dca8def13fd1692e91a911f54e3f2aa |
+| london/realm/7_0.js | 368658 | 173d5ef047c71830133e85a6fbfe2da83085bbf5c26bd48fb3233c43e24b35c2 |
+| london/realm/7_1.js | 229134 | b405813f426c5a8c9cc03e5d7fc4addb2f9ff96b6f7d09a86d097352027dd10c |
+| london/realm/7_2.js | 294489 | ac8fc182d5126d871f77ad90259fa51475538bb8c5f6e4af818a15948269077e |
+| london/realm/7_3.js | 216620 | c3ab4b315c42a2b2962eff8974bb753d91f826257d5e6f05a79bfffbfff95a28 |
+| london/realm/7_4.js | 236496 | d004a7d5e9aca43a9051bfa73a66b4420e8ceffadde2b181615fb5a6f00a67f3 |
+| london/realm/7_5.js | 269680 | af74461f6b3b459ff8f378e70a0746c5d651e6f01a742e012a24c7ed71aa7105 |
+| london/realm/7_6.js | 192595 | 78a898cc0634836d3cdf9eecd8f1e192174c0c686647d128444829ac3e5943d5 |
+| london/realm/7_7.js | 277436 | d5dd3d19812afc7b6c052ef7bc1fae8b8eb42e7bac579a9547c64d5cb8c179f9 |

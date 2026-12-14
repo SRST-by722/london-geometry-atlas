@@ -6,24 +6,47 @@
 <title>London geometry atlas</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="atlas.css">
 </head>
-<body>
+<body data-view="city">
 <header>
  <h1>London <span>Geometry atlas</span></h1>
- <nav aria-label="Views"><button id="home" aria-pressed="true">Map</button><button id="updates" aria-pressed="false">Changes</button></nav>
+ <nav aria-label="Views"><button id="three" aria-pressed="true">3D</button><button id="home" aria-pressed="false">Coverage</button><button id="updates" aria-pressed="false">Changes</button></nav>
  <div id="clock"><i></i><span id="previewLabel">Team preview</span> <time></time></div>
 </header>
 <main>
- <aside id="rail">
+ <section id="city" aria-label="London in 3D">
+  <div id="viewport"></div>
+  <div id="pins"></div>
+  <div id="veil" role="status"><span class="spinner"></span><b id="veilText">Opening London…</b></div>
+  <div class="cityTop">
+   <div id="citySearch">
+    <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="look" type="search" autocomplete="off" placeholder="Find a place or cell" aria-label="Find a place or cell" spellcheck="false"><kbd>/</kbd></div>
+    <div id="matches" hidden></div>
+   </div>
+   <div class="jumps" aria-label="Places"><button data-go="big-ben">Big Ben</button><button data-go="london_eye">London Eye</button><button data-go="st_pauls">St Paul’s</button><button data-go="royal_albert_hall" aria-label="Royal Albert Hall"><span>Royal </span>Albert Hall</button></div>
+  </div>
+  <div id="layers" class="panel">
+   <button id="north" title="Face north" aria-label="Face north"><svg id="needle" width="28" height="32" viewBox="-14 -16 28 32"><text x="0" y="-5" font-size="11" font-weight="650" text-anchor="middle" fill="#184643">N</text><path d="M0 -3 L7 13 L0 9 Z" fill="#a9bfb9"/><path d="M0 -3 L0 9 L-7 13 Z" fill="#19564d"/></svg></button>
+   <button id="closer" title="Zoom in" aria-label="Zoom in">+</button><button id="further" title="Zoom out" aria-label="Zoom out">−</button>
+   <button id="reset3" title="Return to selected place" aria-label="Return to selected place"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.7"/><path d="M12 1v4 M12 19v4 M1 12h4 M19 12h4"/></svg></button>
+  </div>
+  <button id="infoPlace" class="panel" title="View source and accuracy notes">
+   <span id="placeCopy"><b id="placeName">Big Ben</b><span id="placeNote">Palace of Westminster · Conditional approval</span></span>
+   <span class="placeMeta"><span id="targetTile"></span><span id="liveState" role="status">Loading</span></span>
+   <i id="loadBar"></i>
+  </button>
+  <div id="hints">Drag to pan · Right-drag to orbit · Scroll to zoom</div><div id="scale3"></div>
+ </section>
+ <aside id="rail" hidden>
   <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="query" type="search" placeholder="Find a landmark or cell" aria-label="Find a landmark or cell" autocomplete="off" spellcheck="false"><kbd>/</kbd></div>
   <section id="browse">
    <div class="numbers" id="summary"></div>
-   <button id="pilot"><span><small>EASTERN PILOT</small><strong>b_8_3</strong></span><span>Open 3D &nbsp;↗</span></button>
+   <button id="pilot"><span><small>EASTERN PILOT</small><strong>b_8_3</strong></span><span>See in 3D &nbsp;↗</span></button>
    <div class="subhead"><b id="list-title">Landmarks</b><button id="focus">Show on map</button></div>
    <div id="items"></div>
   </section>
   <section id="details" hidden></section>
  </aside>
- <div id="world">
+ <div id="world" hidden>
   <section id="map">
     <canvas id="atlas" tabindex="0" role="img" aria-label="London grid. Drag to pan, scroll or pinch to zoom. Search to open a cell or landmark."></canvas>
     <div class="panel key" id="legend"><button id="keyToggle" aria-expanded="true">Coverage <span>−</span></button><div id="keyBody"></div></div>
@@ -32,11 +55,10 @@
     <div id="tip">Choose a cell or zoom in for more landmarks</div>
     <div id="scale"></div>
   </section>
-  <section id="scene" hidden><div id="frame"></div><button id="back">← Map</button><span id="modelLabel"></span><div id="progress" role="status">Loading geometry…</div></section>
   <section id="log" hidden><div class="paper"><small>RELEASE HISTORY</small><h2>Changes</h2><div id="events"></div></div></section>
  </div>
 </main>
-<footer><span>© OpenStreetMap contributors · ODbL 1.0 &nbsp; / &nbsp; Environment Agency LiDAR · OGL v3</span><span>Heights and details include estimates. <button id="credits">Sources</button></span></footer>
-<dialog id="about"><button id="done">Close</button><small>SOURCES</small><h2>How to read the map</h2><p>Each square is 1 km wide. The grid starts at 51.506427° N, 0.200473° W, with east and north measured in metres. The blue 8 × 8 km district is by Yueyan’s CANOPY team. <span id="sourceInfo"></span> The surrounding district is by this project.</p><p>Landmarks open separately. The cell may show a simpler building or a gap at that location. Zoom in for more landmark markers. A detailed landmark does not change the status of an entire cell. A partial square crosses the administrative boundary. Light blue water is simplified from mapped river polygons across London.</p><p>Building outlines and levels draw on Overture Maps, Microsoft ML Buildings, © OpenStreetMap contributors (ODbL 1.0) and Environment Agency LiDAR (OGL v3). ONS and Ordnance Survey boundary data are used under OGL v3. Roof shape, facade rhythm and finishes are inferred. An empty cell has no building in this edition.</p><a href="THIRD_PARTY.md">File credits and provenance</a></dialog>
-<script src="atlas.js" defer></script>
+<footer><span>© OpenStreetMap contributors · ODbL 1.0 &nbsp; / &nbsp; Environment Agency LiDAR · OGL v3</span><span>Level ground · Estimated details. <button id="credits">Sources</button></span></footer>
+<dialog id="about"><button id="done">Close</button><small>SOURCES</small><h2>About this view</h2><p>Each square is 1 km wide. The grid starts at 51.506427° N, 0.200473° W, with east and north measured in metres. The blue 8 × 8 km district is by Yueyan’s CANOPY team. <span id="sourceInfo"></span> The surrounding district is by this project. The 3D engine is adapted from london/viewer.js in Yueyan’s public CANOPY geometry demo.</p><p>Some roads change category where the two districts meet. A few building outlines overlap roads, and some mapped trees appear on roads or in water.</p><p>All 14 reviewed outer landmarks appear in place. Only matched building groups are hidden, and only while the corresponding landmark is visible. The Palace of Westminster is conditionally approved. Surveys disagree along the river wing and west corridor. Mapped ground includes roads, pavements, parks and water. Trees and street furniture use mapped positions with estimated sizes and orientations. Woodland and grass also appear as flat colour areas. There is no terrain relief, vehicle traffic or fine road surfacing. Thin layer offsets separate surfaces visually and do not measure heights or bridge clearance. Zoom in for more landmark markers. A detailed landmark does not change the status of an entire cell. A partial square crosses the administrative boundary. Light blue water is simplified from mapped river polygons across London.</p><p>Building outlines and levels draw on Overture Maps, Microsoft ML Buildings, © OpenStreetMap contributors (ODbL 1.0) and Environment Agency LiDAR (OGL v3). ONS and Ordnance Survey boundary data are used under OGL v3. Roof shape, facade rhythm and finishes are inferred. An empty cell has no building in this edition.</p><a href="THIRD_PARTY.md">File credits and provenance</a></dialog>
+<script src="viewer/finishes.js" defer></script><script type="module" src="atlas.js"></script>
 </body></html>
