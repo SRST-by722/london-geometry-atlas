@@ -1,0 +1,9 @@
+export default function build({group,house}){
+return group("b_-2_-4",[
+group("bld_0633bb3c3b6345cf9cc132396e5ef346",[house("p0",[[[-478.376,103.621],[-485.977,100.404],[-487.952,105.091],[-491.153,103.733],[-485.562,90.475],[-474.766,95.05]]],{"base":0.0,"top":5.95,"roof":"flat","rise":0.0,"angle":1.969875,"finish":"facade:red_brick:0","cover":"roof:flat:0","bay":3.2,"storey":2.975,"sill":0})]),
+group("bld_4416b0caa72940ac95fd1cd0a285587b",[house("p0",[[[-486.102,78.819],[-487.488,83.74],[-491.278,82.671],[-489.885,77.74]]],{"base":0.0,"top":2.5,"roof":"flat","rise":0.0,"angle":1.8457124,"finish":"facade:stucco:4","cover":"roof:flat:1","bay":2.45,"storey":2.5,"sill":0})]),
+group("bld_5d6574a974994365b0a016afc1c6c073",[house("p0",[[[-464.02,108.675],[-468.136,119.095],[-474.247,116.679],[-470.124,106.26]]],{"base":0.0,"top":3.8,"roof":"flat","rise":0.0,"angle":1.94729,"finish":"facade:london_stock:3","cover":"roof:flat:2","bay":3.2,"storey":3.8,"sill":0})]),
+group("bld_7fcf8462f3664a4fbf24dfbe8a333d63",[house("p0",[[[-467.221,101.373],[-468.641,104.512],[-474.372,101.918],[-472.951,98.779]]],{"base":0.0,"top":2.65,"roof":"flat","rise":0.0,"angle":0.4250356,"finish":"plain:stucco","cover":"roof:flat:0","bay":2.45,"storey":2.65})]),
+group("bld_82ab4b283faf49a0b8431ae052f1211c",[house("p0",[[[323.67,-506.71],[345.482,-489.979],[342.662,-486.283],[320.843,-503.014]]],{"base":0.0,"top":3.1,"roof":"flat","rise":0.0,"angle":0.6541722,"finish":"facade:red_brick:1","cover":"roof:flat:2","bay":3.2,"storey":3.1,"sill":0})])
+],"district").at(-5500,-7500,0).annotate({"title":"London \u00b7 Tile -2 -4","attribution":"Overture Maps 2026-10-21.0, Microsoft ML Buildings and \u00a9 OpenStreetMap contributors (ODbL 1.0, openstreetmap.org/copyright). LiDAR \u00a9 Environment Agency copyright and/or database right 2021, 2023 (OGL v3). Heights and details include estimates."})
+}

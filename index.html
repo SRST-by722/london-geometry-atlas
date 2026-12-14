@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>London geometry atlas</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<header>
+ <h1>London <span>Geometry atlas</span></h1>
+ <nav aria-label="Views"><button id="home" aria-pressed="true">Map</button><button id="updates" aria-pressed="false">Changes</button></nav>
+ <div id="clock"><i></i><span id="previewLabel">Team preview</span> <time></time></div>
+</header>
+<main>
+ <aside id="rail">
+  <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="query" type="search" placeholder="Find a landmark or cell" aria-label="Find a landmark or cell" autocomplete="off" spellcheck="false"><kbd>/</kbd></div>
+  <section id="browse">
+   <div class="numbers" id="summary"></div>
+   <button id="pilot"><span><small>EASTERN PILOT</small><strong>b_8_3</strong></span><span>Open 3D &nbsp;↗</span></button>
+   <div class="subhead"><b id="list-title">Landmarks</b><button id="focus">Show on map</button></div>
+   <div id="items"></div>
+  </section>
+  <section id="details" hidden></section>
+ </aside>
+ <div id="world">
+  <section id="map">
+    <canvas id="atlas" tabindex="0" role="img" aria-label="London grid. Drag to pan, scroll or pinch to zoom. Search to open a cell or landmark."></canvas>
+    <div class="panel key" id="legend"><button id="keyToggle" aria-expanded="true">Coverage <span>−</span></button><div id="keyBody"></div></div>
+    <div class="panel zoom"><button title="Zoom in" aria-label="Zoom in" id="plus">+</button><button title="Zoom out" aria-label="Zoom out" id="minus">−</button><button id="fit" aria-label="Fit London" title="Fit London"><svg viewBox="0 0 22 22" width="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6M13 3h6v6M3 13v6h6M13 19h6v-6"/></svg></button></div>
+    <div id="hover" hidden></div>
+    <div id="tip">Choose a cell or zoom in for more landmarks</div>
+    <div id="scale"></div>
+  </section>
+  <section id="scene" hidden><div id="frame"></div><button id="back">← Map</button><span id="modelLabel"></span><div id="progress" role="status">Loading geometry…</div></section>
+  <section id="log" hidden><div class="paper"><small>RELEASE HISTORY</small><h2>Changes</h2><div id="events"></div></div></section>
+ </div>
+</main>
+<footer><span>© OpenStreetMap contributors · ODbL 1.0 &nbsp; / &nbsp; Environment Agency LiDAR · OGL v3</span><span>Heights and details include estimates. <button id="credits">Sources</button></span></footer>
+<dialog id="about"><button id="done">Close</button><small>SOURCES</small><h2>How to read the map</h2><p>Each square is 1 km wide. The grid starts at 51.506427° N, 0.200473° W, with east and north measured in metres. The blue 8 × 8 km district is by Yueyan’s CANOPY team. <span id="sourceInfo"></span> The surrounding district is by this project.</p><p>Landmarks open separately. The cell may show a simpler building or a gap at that location. Zoom in for more landmark markers. A detailed landmark does not change the status of an entire cell. A partial square crosses the administrative boundary. Light blue water is simplified from mapped river polygons across London.</p><p>Building outlines and levels draw on Overture Maps, Microsoft ML Buildings, © OpenStreetMap contributors (ODbL 1.0) and Environment Agency LiDAR (OGL v3). ONS and Ordnance Survey boundary data are used under OGL v3. Roof shape, facade rhythm and finishes are inferred. An empty cell has no building in this edition.</p><a href="THIRD_PARTY.md">File credits and provenance</a></dialog>
+<script src="atlas.js" defer></script>
+</body></html>

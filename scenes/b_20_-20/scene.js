@@ -1,0 +1,8 @@
+export default function build({group,house}){
+return group("b_20_-20",[
+group("bld_0ec7dbc39c614d1394fad4ccc2dd62ed",[house("p0",[[[490.079,393.881],[490.668,395.617],[487.758,396.608],[489.795,402.631],[475.972,407.362],[473.346,399.603]]],{"base":0.0,"top":5.7,"roof":"flat","rise":0.0,"angle":2.8120992,"finish":"facade:stucco:4","cover":"roof:flat:2","bay":3.2,"storey":2.85,"sill":0})]),
+group("bld_9ad50b2e8f814f7e8d7da0ea3556237f",[house("p0",[[[433.415,419.807],[432.279,424.961],[425.897,423.536],[427.041,418.382]]],{"base":0.0,"top":2.45,"roof":"flat","rise":0.0,"angle":0.2196808,"finish":"facade:red_brick:0","cover":"roof:flat:2","bay":2.45,"storey":2.45,"sill":0})]),
+group("bld_bcaff3b86fe841918f1d942c696acf32",[house("p0",[[[411.943,431.963],[411.776,439.054],[394.773,438.642],[395.002,429.125],[407.73,429.436],[408.09,414.13],[418.955,414.397],[418.532,432.119]]],{"base":0.0,"top":5.0,"roof":"flat","rise":0.0,"angle":1.5950226,"finish":"facade:london_stock:2","cover":"roof:flat:2","bay":3.2,"storey":2.5,"sill":0})]),
+group("bld_d65ce9413a6d4b178edca2d1fdff8610",[house("p0",[[[475.12,417.392],[466.383,420.52],[465.205,417.213],[473.942,414.074]]],{"base":0.0,"top":2.35,"roof":"flat","rise":0.0,"angle":2.7977931,"finish":"plain:stucco","cover":"roof:flat:2","bay":2.45,"storey":2.35})])
+],"district").at(16500,-23500,0).annotate({"title":"London \u00b7 Tile 20 -20","attribution":"Overture Maps 2026-10-21.0, Microsoft ML Buildings and \u00a9 OpenStreetMap contributors (ODbL 1.0, openstreetmap.org/copyright). LiDAR \u00a9 Environment Agency copyright and/or database right 2015, 2018 (OGL v3). Heights and details include estimates."})
+}
